@@ -1,0 +1,1 @@
+Espressif ESP-IDF 5.5.5 tools/esp_prov/security/srp6a.py and utils/convenience.py. Apache-2.0; license included. Local changes: relative imports; preserve leading-zero salt and SHA-512 digest bytes to match ESP-IDF calculate_x and proof generation. No changes to SRP group or algorithm.

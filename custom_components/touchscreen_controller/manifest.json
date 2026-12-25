@@ -1,0 +1,57 @@
+{
+  "domain": "touchscreen_controller",
+  "name": "Alcove Display",
+  "after_dependencies": [
+    "esphome"
+  ],
+  "codeowners": [
+    "@alcove-home"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "panel_custom",
+    "http"
+  ],
+  "documentation": "https://github.com/alcove-home/alcove-home-assistant#readme",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/alcove-home/alcove-home-assistant/issues",
+  "requirements": [
+    "aioesphomeapi>=45.6.1"
+  ],
+  "version": "0.9.31",
+  "zeroconf": [
+    {
+      "type": "_alcove._tcp.local.",
+      "properties": {
+        "model": "bedroom_p4",
+        "protocol": "6",
+        "bootstrap": "manual-key-lab"
+      }
+    },
+    {
+      "type": "_alcove._tcp.local.",
+      "properties": {
+        "model": "bedroom_p4",
+        "protocol": "6",
+        "bootstrap": "srp-code-v2"
+      }
+    },
+    {
+      "type": "_alcove._tcp.local.",
+      "properties": {
+        "model": "kitchen_s3",
+        "protocol": "6",
+        "bootstrap": "manual-key-lab"
+      }
+    },
+    {
+      "type": "_alcove._tcp.local.",
+      "properties": {
+        "model": "kitchen_s3",
+        "protocol": "6",
+        "bootstrap": "srp-code-v2"
+      }
+    }
+  ]
+}

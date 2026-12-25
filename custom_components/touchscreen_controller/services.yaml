@@ -1,0 +1,41 @@
+screen_off:
+  target:
+    entity:
+      integration: touchscreen_controller
+      domain: switch
+screen_on:
+  target:
+    entity:
+      integration: touchscreen_controller
+      domain: switch
+set_brightness:
+  target:
+    entity:
+      integration: touchscreen_controller
+      domain: switch
+  fields:
+    brightness:
+      required: true
+      example: 60
+      selector:
+        number:
+          min: 10
+          max: 100
+          step: 1
+          unit_of_measurement: "%"
+          mode: slider
+set_display_mode:
+  target:
+    entity:
+      integration: touchscreen_controller
+      domain: switch
+  fields:
+    mode:
+      required: true
+      selector:
+        select:
+          translation_key: display_mode
+          options:
+            - light
+            - dark
+            - night

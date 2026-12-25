@@ -1,0 +1,244 @@
+# ISOLATED TEST ONLY: public synthetic key and Wi-Fi; no OTA. Provision unique keys before deployment.
+esp32:
+  variant: esp32p4
+  flash_size: 16MB
+  engineering_sample: true
+  framework:
+    type: esp-idf
+    advanced:
+      enable_idf_experimental_features: true
+      execute_from_psram: true
+    sdkconfig_options:
+      CONFIG_ESP_MAIN_TASK_STACK_SIZE: '8192'
+      CONFIG_MBEDTLS_EXTERNAL_MEM_ALLOC: y
+      CONFIG_ESP_TASK_WDT_TIMEOUT_S: '60'
+      CONFIG_ESP_HOSTED_USE_MEMPOOL: n
+      CONFIG_ESP_HOSTED_DFLT_TASK_FROM_SPIRAM: y
+psram:
+  speed: 200MHz
+esp32_hosted:
+  variant: ESP32C6
+  active_high: true
+  reset_pin: GPIO54
+  cmd_pin: GPIO19
+  clk_pin: GPIO18
+  d0_pin: GPIO14
+  d1_pin: GPIO15
+  d2_pin: GPIO16
+  d3_pin: GPIO17
+  sdio_frequency: 20MHz
+esp_ldo:
+- channel: 3
+  voltage: 2.5V
+output:
+- platform: ledc
+  id: backlight_output
+  pin: GPIO23
+  frequency: 100Hz
+  min_power: 0.0
+  max_power: 0.8
+  zero_means_zero: true
+light:
+- platform: monochromatic
+  name: Backlight
+  id: display_backlight
+  output: backlight_output
+  restore_mode: ALWAYS_ON
+  default_transition_length: 400ms
+  gamma_correct: 1.0
+i2c:
+  id: touch_bus
+  sda: GPIO7
+  scl: GPIO8
+  scan: false
+  frequency: 400kHz
+display:
+- platform: mipi_dsi
+  id: tft_display
+  model: JC4880P443
+  update_interval: never
+  auto_clear_enabled: false
+esphome:
+  name: controller-direct-test
+  on_boot:
+    priority: -100
+    then:
+    - lambda: !lambda |-
+        id(boot_session) = str_sprintf("%08x%08x", random_uint32(), random_uint32());
+logger: {}
+wifi:
+  ssid: Controller-Isolated-Test
+  password: synthetic-password
+json: {}
+touchscreen:
+- platform: gt911
+  id: tft_touch
+  display: tft_display
+globals:
+- id: boot_session
+  type: std::string
+  initial_value: '""'
+- id: seq
+  type: uint32_t
+  initial_value: '0'
+- id: bed_token
+  type: std::string
+  initial_value: '""'
+- id: bed_received
+  type: uint32_t
+  initial_value: '0'
+- id: bed_ready
+  type: bool
+  initial_value: 'false'
+- id: hall_token
+  type: std::string
+  initial_value: '""'
+- id: hall_received
+  type: uint32_t
+  initial_value: '0'
+- id: hall_ready
+  type: bool
+  initial_value: 'false'
+lvgl:
+  displays:
+  - tft_display
+  touchscreens:
+  - tft_touch
+  widgets:
+  - label:
+      id: bed_title
+      text: Bed
+      x: 30
+      y: 40
+  - label:
+      id: bed_state
+      text: Offline
+      x: 30
+      y: 80
+  - button:
+      id: bed_button
+      x: 30
+      y: 120
+      width: 400
+      height: 80
+      on_click:
+      - if:
+          condition:
+            lambda: !lambda |-
+              return id(bed_ready) && uint32_t(millis()-id(bed_received)) < 30000;
+          then:
+          - homeassistant.event:
+              event: esphome.controller_command_v1
+              data:
+                payload: !lambda |-
+                  return std::string(json::build_json([&](JsonObject root) { root["v"]=1; root["token"]=id(bed_token); root["slot"]="bed"; root["session"]=id(boot_session); root["seq"]=++id(seq); root["action"]="toggle";}));
+      widgets:
+      - label:
+          text: Toggle
+  - slider:
+      id: bed_slider
+      x: 30
+      y: 240
+      width: 400
+      min_value: 1
+      max_value: 100
+      on_release:
+      - if:
+          condition:
+            lambda: !lambda |-
+              return id(bed_ready) && uint32_t(millis()-id(bed_received)) < 30000;
+          then:
+          - homeassistant.event:
+              event: esphome.controller_command_v1
+              data:
+                payload: !lambda |-
+                  return std::string(json::build_json([&](JsonObject root) { root["v"]=1; root["token"]=id(bed_token); root["slot"]="bed"; root["session"]=id(boot_session); root["seq"]=++id(seq); root["action"]="brightness";root["value"]=(int)x;}));
+  - label:
+      id: hall_title
+      text: Hall
+      x: 30
+      y: 340
+  - label:
+      id: hall_state
+      text: Offline
+      x: 30
+      y: 380
+  - button:
+      id: hall_button
+      x: 30
+      y: 420
+      width: 400
+      height: 80
+      on_click:
+      - if:
+          condition:
+            lambda: !lambda |-
+              return id(hall_ready) && uint32_t(millis()-id(hall_received)) < 30000;
+          then:
+          - homeassistant.event:
+              event: esphome.controller_command_v1
+              data:
+                payload: !lambda |-
+                  return std::string(json::build_json([&](JsonObject root) { root["v"]=1; root["token"]=id(hall_token); root["slot"]="hall"; root["session"]=id(boot_session); root["seq"]=++id(seq); root["action"]="toggle";}));
+      widgets:
+      - label:
+          text: Toggle
+  - slider:
+      id: hall_slider
+      x: 30
+      y: 540
+      width: 400
+      min_value: 1
+      max_value: 100
+      on_release:
+      - if:
+          condition:
+            lambda: !lambda |-
+              return id(hall_ready) && uint32_t(millis()-id(hall_received)) < 30000;
+          then:
+          - homeassistant.event:
+              event: esphome.controller_command_v1
+              data:
+                payload: !lambda |-
+                  return std::string(json::build_json([&](JsonObject root) { root["v"]=1; root["token"]=id(hall_token); root["slot"]="hall"; root["session"]=id(boot_session); root["seq"]=++id(seq); root["action"]="brightness";root["value"]=(int)x;}));
+interval:
+- interval: 2s
+  then:
+  - lambda: !lambda |-
+      if (uint32_t(millis()-id(bed_received)) > 30000) { id(bed_ready)=false; id(bed_token).clear(); lv_obj_add_state(id(bed_button), LV_STATE_DISABLED); lv_obj_add_state(id(bed_slider), LV_STATE_DISABLED); lv_label_set_text(id(bed_state), "Offline"); }
+- interval: 2s
+  then:
+  - lambda: !lambda |-
+      if (uint32_t(millis()-id(hall_received)) > 30000) { id(hall_ready)=false; id(hall_token).clear(); lv_obj_add_state(id(hall_button), LV_STATE_DISABLED); lv_obj_add_state(id(hall_slider), LV_STATE_DISABLED); lv_label_set_text(id(hall_state), "Offline"); }
+api:
+  id: controller_api
+  encryption:
+    key: AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE=
+  reboot_timeout: 0s
+  actions:
+  - action: controller_frame_v1
+    variables:
+      payload: string
+    then:
+    - lambda: !lambda |-
+        json::parse_json(payload, [&](JsonObject x) -> bool {
+        if (x["v"].as<int>() != 1 || !x["slot"].is<const char *>() || !x["token"].is<const char *>() || !x["state"].is<const char *>() || !x["label"].is<const char *>()) return false;
+        if (x["slot"].as<std::string>() == "bed") {
+        id(bed_token)=x["token"].as<std::string>(); id(bed_received)=millis();
+        id(bed_ready)=x["state"].as<std::string>() != "unavailable" && !id(bed_token).empty();
+        lv_label_set_text(id(bed_title), x["label"].as<const char *>());
+        lv_label_set_text(id(bed_state), x["state"].as<const char *>());
+        lv_slider_set_value(id(bed_slider), x["brightness"].as<int>(), LV_ANIM_OFF);
+        if (id(bed_ready)) lv_obj_clear_state(id(bed_button), LV_STATE_DISABLED); else lv_obj_add_state(id(bed_button), LV_STATE_DISABLED);
+        if (id(bed_ready) && x["dimmable"].as<bool>()) lv_obj_clear_state(id(bed_slider), LV_STATE_DISABLED); else lv_obj_add_state(id(bed_slider), LV_STATE_DISABLED);
+        }
+        if (x["slot"].as<std::string>() == "hall") {
+        id(hall_token)=x["token"].as<std::string>(); id(hall_received)=millis();
+        id(hall_ready)=x["state"].as<std::string>() != "unavailable" && !id(hall_token).empty();
+        lv_label_set_text(id(hall_title), x["label"].as<const char *>());
+        lv_label_set_text(id(hall_state), x["state"].as<const char *>());
+        lv_slider_set_value(id(hall_slider), x["brightness"].as<int>(), LV_ANIM_OFF);
+        if (id(hall_ready)) lv_obj_clear_state(id(hall_button), LV_STATE_DISABLED); else lv_obj_add_state(id(hall_button), LV_STATE_DISABLED);
+        if (id(hall_ready) && x["dimmable"].as<bool>()) lv_obj_clear_state(id(hall_slider), LV_STATE_DISABLED); else lv_obj_add_state(id(hall_slider), LV_STATE_DISABLED);
+        }
+        return true; });

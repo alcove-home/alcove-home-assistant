@@ -1,0 +1,637 @@
+{
+  "schema": 2,
+  "width": 480,
+  "height": 800,
+  "modes": {
+    "light": {
+      "background": "#F6F4EB",
+      "text": "#293F45"
+    },
+    "dark": {
+      "background": "#19272C",
+      "text": "#F2F3E8"
+    },
+    "night": {
+      "background": "#101A1D",
+      "text": "#CCD4CB"
+    }
+  },
+  "palettes": {
+    "sunset": [
+      "#F3AA28",
+      "#ED7A46",
+      "#DF6660",
+      "#376D84"
+    ],
+    "heritage": [
+      "#824D2E",
+      "#62552F",
+      "#B1C2C8",
+      "#CCBA90"
+    ],
+    "botanical": [
+      "#969E78",
+      "#D3AA4B",
+      "#9DB2B5",
+      "#B3725E"
+    ],
+    "coastal": [
+      "#A8BFB1",
+      "#D8C8A4",
+      "#A9C2CC",
+      "#356B80"
+    ]
+  },
+  "layouts": {
+    "tiles": {
+      "0": [],
+      "1": [
+        [
+          90,
+          310,
+          300,
+          260
+        ]
+      ],
+      "2": [
+        [
+          20,
+          310,
+          213,
+          260
+        ],
+        [
+          247,
+          310,
+          213,
+          260
+        ]
+      ],
+      "3": [
+        [
+          20,
+          310,
+          213,
+          218
+        ],
+        [
+          247,
+          310,
+          213,
+          218
+        ],
+        [
+          20,
+          542,
+          440,
+          218
+        ]
+      ],
+      "4": [
+        [
+          20,
+          310,
+          213,
+          218
+        ],
+        [
+          247,
+          310,
+          213,
+          218
+        ],
+        [
+          20,
+          542,
+          213,
+          218
+        ],
+        [
+          247,
+          542,
+          213,
+          218
+        ]
+      ]
+    },
+    "large_buttons": {
+      "0": [],
+      "1": [
+        [
+          20,
+          310,
+          440,
+          88
+        ]
+      ],
+      "2": [
+        [
+          20,
+          310,
+          440,
+          88
+        ],
+        [
+          20,
+          404,
+          440,
+          88
+        ]
+      ],
+      "3": [
+        [
+          20,
+          310,
+          440,
+          88
+        ],
+        [
+          20,
+          404,
+          440,
+          88
+        ],
+        [
+          20,
+          498,
+          440,
+          88
+        ]
+      ],
+      "4": [
+        [
+          20,
+          310,
+          440,
+          88
+        ],
+        [
+          20,
+          404,
+          440,
+          88
+        ],
+        [
+          20,
+          498,
+          440,
+          88
+        ],
+        [
+          20,
+          592,
+          440,
+          88
+        ]
+      ]
+    }
+  },
+  "themes": {
+    "sunset": {
+      "light": {
+        "background": "#FAF5EB",
+        "card": "#FFFDF7",
+        "text": "#30332F",
+        "muted": "#62675F",
+        "steps": [
+          "#F3AA28",
+          "#ED7A46",
+          "#DF6660",
+          "#376D84"
+        ],
+        "inks": [
+          "#000000",
+          "#000000",
+          "#000000",
+          "#FFFFFF"
+        ]
+      },
+      "dark": {
+        "background": "#242322",
+        "card": "#343331",
+        "text": "#FAF3E8",
+        "muted": "#CFC2AF",
+        "steps": [
+          "#7B6338",
+          "#8F5941",
+          "#A14D49",
+          "#496B7A"
+        ],
+        "inks": [
+          "#FFFFFF",
+          "#FFFFFF",
+          "#FFFFFF",
+          "#FFFFFF"
+        ]
+      },
+      "night": {
+        "background": "#101A1D",
+        "card": "#1B2A2E",
+        "text": "#CCD4CB",
+        "muted": "#A4B7B8",
+        "steps": [
+          "#574D29",
+          "#553F32",
+          "#51393A",
+          "#1F3B45"
+        ],
+        "inks": [
+          "#FFFFFF",
+          "#FFFFFF",
+          "#FFFFFF",
+          "#FFFFFF"
+        ]
+      }
+    },
+    "heritage": {
+      "light": {
+        "background": "#F3EFDF",
+        "card": "#FCFAF1",
+        "text": "#3A3C2D",
+        "muted": "#6B6C54",
+        "steps": [
+          "#824D2E",
+          "#62552F",
+          "#B1C2C8",
+          "#CCBA90"
+        ],
+        "inks": [
+          "#FFFFFF",
+          "#FFFFFF",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "dark": {
+        "background": "#252319",
+        "card": "#383729",
+        "text": "#F6EED7",
+        "muted": "#CAC3A4",
+        "steps": [
+          "#8D5B3E",
+          "#73653F",
+          "#546A73",
+          "#76653B"
+        ],
+        "inks": [
+          "#FFFFFF",
+          "#FFFFFF",
+          "#FFFFFF",
+          "#FFFFFF"
+        ]
+      },
+      "night": {
+        "background": "#101A1D",
+        "card": "#1B2A2E",
+        "text": "#CCD4CB",
+        "muted": "#A4B7B8",
+        "steps": [
+          "#35312B",
+          "#2B332C",
+          "#435459",
+          "#4B5249"
+        ],
+        "inks": [
+          "#FFFFFF",
+          "#FFFFFF",
+          "#FFFFFF",
+          "#FFFFFF"
+        ]
+      }
+    },
+    "botanical": {
+      "light": {
+        "background": "#F2F1E7",
+        "card": "#FBFBF3",
+        "text": "#343C32",
+        "muted": "#65705E",
+        "steps": [
+          "#969E78",
+          "#D3AA4B",
+          "#9DB2B5",
+          "#B3725E"
+        ],
+        "inks": [
+          "#000000",
+          "#000000",
+          "#000000",
+          "#000000"
+        ]
+      },
+      "dark": {
+        "background": "#242823",
+        "card": "#353C33",
+        "text": "#F0F0DC",
+        "muted": "#C2C9B5",
+        "steps": [
+          "#64694E",
+          "#7C632A",
+          "#556A6E",
+          "#8F5949"
+        ],
+        "inks": [
+          "#FFFFFF",
+          "#FFFFFF",
+          "#FFFFFF",
+          "#FFFFFF"
+        ]
+      },
+      "night": {
+        "background": "#101A1D",
+        "card": "#1B2A2E",
+        "text": "#CCD4CB",
+        "muted": "#A4B7B8",
+        "steps": [
+          "#3B4941",
+          "#4D4D34",
+          "#3D4F54",
+          "#443C3A"
+        ],
+        "inks": [
+          "#FFFFFF",
+          "#FFFFFF",
+          "#FFFFFF",
+          "#FFFFFF"
+        ]
+      }
+    },
+    "coastal": {
+      "light": {
+        "background": "#F6F4EB",
+        "card": "#FFFDF6",
+        "text": "#293F45",
+        "muted": "#5A7177",
+        "steps": [
+          "#A8BFB1",
+          "#D8C8A4",
+          "#A9C2CC",
+          "#356B80"
+        ],
+        "inks": [
+          "#000000",
+          "#000000",
+          "#000000",
+          "#FFFFFF"
+        ]
+      },
+      "dark": {
+        "background": "#19272C",
+        "card": "#283B41",
+        "text": "#F2F3E8",
+        "muted": "#BDD0D0",
+        "steps": [
+          "#526C5C",
+          "#796438",
+          "#4B6B79",
+          "#3E6D7F"
+        ],
+        "inks": [
+          "#FFFFFF",
+          "#FFFFFF",
+          "#FFFFFF",
+          "#FFFFFF"
+        ]
+      },
+      "night": {
+        "background": "#101A1D",
+        "card": "#1B2A2E",
+        "text": "#CCD4CB",
+        "muted": "#A4B7B8",
+        "steps": [
+          "#344A41",
+          "#504B3A",
+          "#354B53",
+          "#294755"
+        ],
+        "inks": [
+          "#FFFFFF",
+          "#FFFFFF",
+          "#FFFFFF",
+          "#FFFFFF"
+        ]
+      }
+    }
+  },
+  "token_revision": 4,
+  "reference": "design/tokens.json version 1.0.0",
+  "spacing": {
+    "unit": "logical pixels at 480-pixel display width",
+    "screen_inset": 20,
+    "content_gap": 18,
+    "tile_gap": 14,
+    "card_padding": 20,
+    "card_radius": 16,
+    "reading_radius": 15,
+    "baseline_note": "Normalized implementation starting dimensions derived from the rendered visual hierarchy; not physical dimensions or a verified firmware capture."
+  },
+  "type_scale": {
+    "unit": "logical pixels at 480-pixel display width",
+    "clock": 52,
+    "room_name": 26,
+    "module_label": 28,
+    "module_summary": 18,
+    "reading_value": 26,
+    "reading_label": 16,
+    "detail_title": 34,
+    "control_label": 22,
+    "detail_value": 42,
+    "large_text_multiplier": 1.15,
+    "text_minimum": 16
+  },
+  "animation": {
+    "exit_direction": "left",
+    "entry_direction": "from_right",
+    "easing": "ease-out",
+    "stagger_ms": 15,
+    "stagger_cap_ms": 90,
+    "exit_ms": 180,
+    "exit_wait_ms": 270,
+    "entry_ms": 260,
+    "entry_wait_ms": 350,
+    "navigation_total_ms": 620,
+    "reduced_or_off": "no spatial transition required; preserve navigation and feedback"
+  },
+  "home": {
+    "clock": [
+      20,
+      28,
+      300,
+      64
+    ],
+    "date": [
+      20,
+      100,
+      350,
+      30
+    ],
+    "room": [
+      20,
+      152,
+      356,
+      64
+    ],
+    "logo": [
+      376,
+      34,
+      64,
+      64
+    ],
+    "settings": [
+      396,
+      146,
+      64,
+      64
+    ],
+    "footer": [
+      20,
+      716,
+      440,
+      64
+    ]
+  },
+  "reading_row": [
+    20,
+    220,
+    440,
+    72
+  ],
+  "module_types": {
+    "lighting": {
+      "label": "Lighting",
+      "icon": "lightbulb",
+      "domain": null
+    },
+    "climate": {
+      "label": "Climate",
+      "icon": "thermometer",
+      "domain": "climate",
+      "read_only": false
+    },
+    "music": {
+      "label": "Music",
+      "icon": "music-2",
+      "domain": "media_player",
+      "read_only": false
+    },
+    "weather": {
+      "label": "Weather",
+      "icon": "cloud-sun",
+      "domain": "weather",
+      "read_only": true
+    },
+    "switches": {
+      "label": "Switch",
+      "icon": "toggle-left",
+      "domain": [
+        "switch",
+        "input_boolean",
+        "fan"
+      ],
+      "read_only": false
+    },
+    "covers": {
+      "label": "Shades & blinds",
+      "icon": "blinds",
+      "domain": [
+        "cover"
+      ],
+      "read_only": false
+    },
+    "timer": {
+      "label": "Kitchen timer",
+      "icon": "timer",
+      "domain": [
+        "timer"
+      ],
+      "read_only": false
+    },
+    "security": {
+      "label": "Security",
+      "icon": "shield-check",
+      "domain": [
+        "alarm_control_panel",
+        "binary_sensor",
+        "sensor"
+      ],
+      "read_only": true
+    },
+    "tides": {
+      "label": "Tides",
+      "icon": "waves",
+      "domain": [
+        "sensor"
+      ],
+      "read_only": true
+    },
+    "status": {
+      "label": "Home status",
+      "icon": "circle-check",
+      "domain": [
+        "binary_sensor",
+        "sensor"
+      ],
+      "read_only": true
+    },
+    "traffic": {
+      "label": "Commute",
+      "icon": "route",
+      "domain": [
+        "sensor"
+      ],
+      "read_only": true
+    },
+    "energy": {
+      "label": "Energy",
+      "icon": "zap",
+      "domain": [
+        "sensor"
+      ],
+      "read_only": true
+    },
+    "garden": {
+      "label": "Garden",
+      "icon": "sprout",
+      "domain": [
+        "sensor"
+      ],
+      "read_only": true
+    },
+    "actions": {
+      "label": "Actions",
+      "icon": "sparkles",
+      "domain": [
+        "script",
+        "scene",
+        "button",
+        "input_button",
+        "input_boolean",
+        "switch"
+      ],
+      "read_only": false,
+      "description": "Routines, scenes, buttons and toggles together."
+    }
+  },
+  "editor_version": "0.9.19",
+  "control_roles": {
+    "coastal": {
+      "lighting": 1,
+      "heat": 1,
+      "cool": 3
+    },
+    "sunset": {
+      "lighting": 0,
+      "heat": 2,
+      "cool": 3
+    },
+    "heritage": {
+      "lighting": 3,
+      "heat": 0,
+      "cool": 2
+    },
+    "botanical": {
+      "lighting": 1,
+      "heat": 3,
+      "cool": 2
+    }
+  }
+}

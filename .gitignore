@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.pyc
+.build/
+secrets.yaml
+*-private.pem
+square/alcove-square*.yaml
+square/alcove-square*.txt
+portrait/alcove-portrait*.yaml
+portrait/alcove-portrait*.txt

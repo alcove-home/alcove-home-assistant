@@ -1,0 +1,32 @@
+name: Report a problem
+description: Something isn't working with a display, the Designer or an update
+body:
+  - type: markdown
+    attributes:
+      value: This page is public. Leave out Wi-Fi passwords, pairing codes, encryption keys, access tokens and home addresses.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: dropdown
+    id: model
+    attributes:
+      label: Display
+      options: [Square, Portrait, Not sure]
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Integration and firmware versions
+      description: The integration version is in HACS. The firmware version is on the display's device page.
+    validations:
+      required: true
+  - type: input
+    id: ha
+    attributes:
+      label: Home Assistant version
+    validations:
+      required: true

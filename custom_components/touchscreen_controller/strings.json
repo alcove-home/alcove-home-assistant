@@ -1,0 +1,131 @@
+{
+  "title": "Alcove Display",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect a display",
+        "description": "Development pairing: use the display address, node name and unique encryption key. Discovered displays fill the address and name automatically. Select two lights. Customer ownership setup is not yet available.",
+        "data": {
+          "display_id": "Display ID (must match firmware)",
+          "bed": "First lighting target",
+          "hall": "Second lighting target",
+          "bed_label": "First label (blank uses entity name)",
+          "hall_label": "Second label (blank uses entity name)",
+          "host": "Display host",
+          "noise_psk": "Pairing encryption key"
+        }
+      },
+      "pair_code": {
+        "title": "Pair your Alcove display",
+        "description": "Enter the five-character code shown on your display. You will approve the connection on the display next. Codes expire after five minutes and allow at most five attempts.",
+        "data": {
+          "pairing_code": "Pairing code"
+        }
+      },
+      "pair_confirm": {
+        "title": "Approve on your display",
+        "description": "Tap Approve on your Alcove display. This continues by itself."
+      },
+      "manual_pair": {
+        "title": "Connect your Alcove display",
+        "description": "If your display was not discovered automatically, enter its local network address and the code shown on its pairing screen. Home Assistant must be able to reach the display. Docker bridge networks may prevent automatic discovery; connecting by address does not require changing Docker networking. You will approve the connection on the display next.",
+        "data": {
+          "host": "Display address or hostname",
+          "pairing_code": "Pairing code"
+        }
+      },
+      "name": {
+        "title": "Name your display",
+        "description": "Choose a name such as Kitchen display or Bedroom display. This name identifies the device in Home Assistant and Display Designer.",
+        "data": {
+          "display_name": "Display name"
+        }
+      }
+    },
+    "error": {
+      "invalid_display_id": "Use 1–48 lowercase letters, numbers, underscores or hyphens; start with a letter or number.",
+      "invalid_light": "Select an existing light entity.",
+      "invalid_key": "Enter a nonzero base64-encoded 32-byte encryption key.",
+      "invalid_host": "Enter a local IP address or hostname without http://, a port, or a path.",
+      "cannot_authenticate": "Could not verify this display. Check the code and local network connection. If the code expired or reached its attempt limit, tap New pairing code on the display.",
+      "invalid_pairing_code": "Enter the five characters shown on the display.",
+      "pairing_not_ready": "Open the pairing screen on the display and try again. Another request may be pending.",
+      "invalid_name": "Enter a display name of 1–64 characters."
+    },
+    "abort": {
+      "already_configured": "This display is already configured.",
+      "unsupported_discovery": "This display does not advertise a supported Alcove protocol.",
+      "identity_unverified": "Reconnect the existing display at its saved address once to verify its identity before automatic address changes.",
+      "cannot_authenticate": "The discovered address could not be verified with the saved device identity and encryption key.",
+      "already_in_progress": "Setup is already open for this display. Close this dialog and use its discovered Alcove Display card to continue.",
+      "pairing_declined": "The display declined the connection. Start setup again to try once more.",
+      "pairing_expired": "The approval request expired. Start setup again to try once more.",
+      "reauth_successful": "Your display is paired again and keeps its layout."
+    },
+    "progress": {
+      "approve_on_display": "Waiting for you to tap Approve on your Alcove display. It will restart to secure the connection, and setup continues here by itself. Approval expires after two minutes."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Lighting controls",
+        "description": "Assignments update without reflashing. Labels should fit the existing display layout.",
+        "data": {
+          "bed": "First lighting target",
+          "hall": "Second lighting target",
+          "bed_label": "First label (blank uses entity name)",
+          "hall_label": "Second label (blank uses entity name)"
+        }
+      }
+    },
+    "error": {
+      "invalid_light": "Select an existing light entity."
+    }
+  },
+  "services": {
+    "screen_off": {
+      "name": "Turn screen off",
+      "description": "Turns the display's screen dark. A touch, a finished timer or Turn screen on wakes it."
+    },
+    "screen_on": {
+      "name": "Turn screen on",
+      "description": "Wakes the display's screen at its normal brightness."
+    },
+    "set_brightness": {
+      "name": "Set screen brightness",
+      "description": "Sets the display's screen brightness, the same as the Brightness slider in its Settings.",
+      "fields": {
+        "brightness": {
+          "name": "Brightness",
+          "description": "Screen brightness, from 10 to 100%."
+        }
+      }
+    },
+    "set_display_mode": {
+      "name": "Set display mode",
+      "description": "Switches the display to Light, Dark or Night, the same as Appearance in its Settings. Night uses 20% brightness.",
+      "fields": {
+        "mode": {
+          "name": "Display mode",
+          "description": "Light, Dark or Night."
+        }
+      }
+    }
+  },
+  "selector": {
+    "display_mode": {
+      "options": {
+        "light": "Light",
+        "dark": "Dark",
+        "night": "Night"
+      }
+    }
+  },
+  "issues": {
+    "touch_not_responding": {
+      "title": "{name}: touch isn't responding",
+      "description": "{name} started without its touch sensor, so it can't be used by touch. Unplug the display for 10 seconds, then plug it back in. This notice goes away once touch works again."
+    }
+  }
+}

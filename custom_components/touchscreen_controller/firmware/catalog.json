@@ -1,0 +1,46 @@
+[
+  {
+    "v": 1,
+    "model": "kitchen_s3",
+    "version": "0.9.19",
+    "build": 2026122501,
+    "size": 2061552,
+    "sha256": "e65fad86509853c02ee2971c40358742652a32669dc0c30411f7597e1e852b32",
+    "file": "alcove-square-0.9.19.app.bin",
+    "notes": "Remembers which way up the display was made to stand, lower brightness after sunset, a dimmer night wake that goes dark after 10 seconds, and music keeps its page open while playing.",
+    "signature": "MEUCIQCP0cM7ofqmTNYZkQqRAW6TtFbYq1x0JSjYLSAaQ7ibMAIgWt8CN4m3FnJgC3ROrYSCNwVQma9CsQ83mP8sp24PL74="
+  },
+  {
+    "v": 1,
+    "model": "bedroom_p4",
+    "version": "0.9.19",
+    "build": 2026122501,
+    "size": 1874352,
+    "sha256": "c97c0e6e145a825db44c09b64f907302d83d998997f7057403e43bb2a8135d3c",
+    "file": "alcove-portrait-0.9.19.app.bin",
+    "notes": "Remembers which way up the display was made to stand, lower brightness after sunset, a dimmer night wake that goes dark after 10 seconds, and music keeps its page open while playing.",
+    "signature": "MEYCIQDaRdIQcQuZ/fX9eQbrgWenrptwqI0i7vyuvSkxBsDcHQIhALJrL45gFbJ1zBhh8gGHtwkbgYRLK7l5Xt+BaGLpEPj2"
+  },
+  {
+    "v": 1,
+    "model": "bedroom_p4_v3",
+    "version": "0.9.19",
+    "build": 2026122501,
+    "size": 1877248,
+    "sha256": "ba9321f9012985ebbacabc4dab1ecd21afce12a9745c59c19eb8e5877c830dc7",
+    "file": "alcove-portrait-v3-0.9.19.app.bin",
+    "notes": "Remembers which way up the display was made to stand, lower brightness after sunset, a dimmer night wake that goes dark after 10 seconds, and music keeps its page open while playing.",
+    "signature": "MEYCIQCWB/qwuNTn1k8gu8tFkmRAj824QNmcs8WCr/bjokc9ywIhAPF7HkkCXMQGAepjzgL5UnuT6Ea+5ZPVG/1Qjt8O1WVj"
+  },
+  {
+    "v": 1,
+    "model": "kitchen_s3_ws4",
+    "version": "0.9.19",
+    "build": 2026122501,
+    "size": 2056928,
+    "sha256": "b9357cf6aed8b0279d0ecca9149c663fb3bc1c64c3f5304db3fd524dac89866d",
+    "file": "alcove-square-ws4-0.9.19.app.bin",
+    "notes": "Remembers which way up the display was made to stand, lower brightness after sunset, a dimmer night wake that goes dark after 10 seconds, and music keeps its page open while playing.",
+    "signature": "MEYCIQCnQaeM1J3/wgfMIP4nbebXAkm4Hb3cBB0IK5I5EGu6QgIhAIm76Yv28ghMIzKc3iLnLqEwSgFGR8yeIS93i8nT6dVZ"
+  }
+]

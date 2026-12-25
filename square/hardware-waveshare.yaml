@@ -1,0 +1,143 @@
+# Waveshare ESP32-S3-Touch-LCD-4 rev 4 hardware profile. Pins and panel start-up follow
+# github.com/PedanticAvenger/Waveshare_ESP32-S3-TOUCH-LCD-4 (MIT), tested there on rev 4.
+esp32:
+  board: esp32-s3-devkitc-1
+  variant: esp32s3
+  flash_size: 16MB
+  framework:
+    type: esp-idf
+    advanced:
+      compiler_optimization: PERF
+    sdkconfig_options:
+      CONFIG_ESP32S3_DEFAULT_CPU_FREQ_240: y
+      CONFIG_ESP32S3_DATA_CACHE_64KB: y
+      CONFIG_SPIRAM_FETCH_INSTRUCTIONS: y
+      CONFIG_SPIRAM_RODATA: y
+psram:
+  mode: octal
+  speed: 80MHz
+waveshare_io_ch32v003:
+- id: board_io
+  setup_priority: 850
+  address: 0x24
+  i2c_id: touchscreen_bus
+switch:
+# The expander drives every pin high at startup, which sounds the onboard buzzer until this runs.
+- platform: gpio
+  id: board_buzzer
+  setup_priority: 840
+  restore_mode: ALWAYS_OFF
+  pin:
+    waveshare_io_ch32v003: board_io
+    number: 6
+    mode:
+      output: true
+# build_square.py resets the touch chip with these. The GT911 driver's own 2 ms pulse through the
+# expander left the chip not answering, so the driver is given no reset or interrupt pin.
+- platform: gpio
+  id: touch_reset
+  internal: true
+  setup_priority: 830
+  restore_mode: ALWAYS_ON
+  pin:
+    waveshare_io_ch32v003: board_io
+    number: 1
+    mode:
+      output: true
+- platform: gpio
+  id: touch_interrupt
+  internal: true
+  setup_priority: 830
+  restore_mode: ALWAYS_OFF
+  pin:
+    waveshare_io_ch32v003: board_io
+    number: 2
+    mode:
+      output: true
+output:
+- platform: waveshare_io_ch32v003
+  waveshare_io_ch32v003_id: board_io
+  id: backlight_output
+  inverted: true
+  zero_means_zero: true
+  safe_pwm_levels:
+    min_value: 0
+    max_value: 247
+light:
+- platform: monochromatic
+  name: Backlight
+  id: display_backlight
+  output: backlight_output
+  restore_mode: ALWAYS_ON
+  # No fades on this board: each step is a message to the expander (see waveshare_touch.h).
+  default_transition_length: 0s
+spi:
+- id: lcd_spi
+  clk_pin: GPIO2
+  mosi_pin: GPIO1
+i2c:
+  id: touchscreen_bus
+  setup_priority: 1000
+  sda: GPIO15
+  scl: GPIO7
+  frequency: 400kHz
+display:
+- platform: mipi_rgb
+  model: WAVESHARE-4-480X480
+  id: tft_display
+  setup_priority: 750
+  dimensions:
+    width: 480
+    height: 480
+  reset_pin:
+    waveshare_io_ch32v003: board_io
+    number: 3
+  pixel_mode: 18bit
+  update_interval: never
+  auto_clear_enabled: false
+  init_sequence:
+  - [0x11, 0x00]
+  - [0xFF, 0x77, 0x01, 0x00, 0x00, 0x10]
+  - [0xC0, 0x3B, 0x00]
+  - [0xC1, 0x0D, 0x02]
+  - [0xC2, 0x21, 0x08]
+  - [0xCD, 0x08]
+  - [0xB0, 0x00, 0x11, 0x18, 0x0E, 0x11, 0x06, 0x07, 0x08, 0x07, 0x22, 0x04, 0x12, 0x0F, 0xAA, 0x31, 0x18]
+  - [0xB1, 0x00, 0x11, 0x19, 0x0E, 0x12, 0x07, 0x08, 0x08, 0x08, 0x22, 0x04, 0x11, 0x11, 0xA9, 0x32, 0x18]
+  - [0xFF, 0x77, 0x01, 0x00, 0x00, 0x11]
+  - [0xB0, 0x60]
+  - [0xB1, 0x30]
+  - [0xB2, 0x87]
+  - [0xB3, 0x80]
+  - [0xB5, 0x49]
+  - [0xB7, 0x85]
+  - [0xB8, 0x21]
+  - [0xC1, 0x78]
+  - [0xC2, 0x78]
+  - delay 20ms
+  - [0xE0, 0x00, 0x1B, 0x02]
+  - [0xE1, 0x08, 0xA0, 0x00, 0x00, 0x07, 0xA0, 0x00, 0x00, 0x00, 0x44, 0x44]
+  - [0xE2, 0x11, 0x11, 0x44, 0x44, 0xED, 0xA0, 0x00, 0x00, 0xEC, 0xA0, 0x00, 0x00]
+  - [0xE3, 0x00, 0x00, 0x11, 0x11]
+  - [0xE4, 0x44, 0x44]
+  - [0xE5, 0x0A, 0xE9, 0xD8, 0xA0, 0x0C, 0xEB, 0xD8, 0xA0, 0x0E, 0xED, 0xD8, 0xA0, 0x10, 0xEF, 0xD8, 0xA0]
+  - [0xE6, 0x00, 0x00, 0x11, 0x11]
+  - [0xE7, 0x44, 0x44]
+  - [0xE8, 0x09, 0xE8, 0xD8, 0xA0, 0x0B, 0xEA, 0xD8, 0xA0, 0x0D, 0xEC, 0xD8, 0xA0, 0x0F, 0xEE, 0xD8, 0xA0]
+  - [0xEB, 0x02, 0x00, 0xE4, 0xE4, 0x88, 0x00, 0x40]
+  - [0xEC, 0x3C, 0x00]
+  - [0xED, 0xAB, 0x89, 0x76, 0x54, 0x02, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x20, 0x45, 0x67, 0x98, 0xBA]
+  - [0xFF, 0x77, 0x01, 0x00, 0x00, 0x00]
+touchscreen:
+- platform: gt911
+  id: tft_touch
+  display: tft_display
+  setup_priority: 600
+  i2c_id: touchscreen_bus
+  # Some GT911 chips store a size other than the screen's (seen on the Guition), which
+  # scales every press to the wrong place. This unit stores 480x480; don't rely on it.
+  calibration:
+    x_min: 0
+    x_max: 480
+    y_min: 0
+    y_max: 480

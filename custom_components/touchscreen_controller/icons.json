@@ -1,0 +1,8 @@
+{
+  "services": {
+    "screen_off": {"service": "mdi:monitor-off"},
+    "screen_on": {"service": "mdi:monitor"},
+    "set_brightness": {"service": "mdi:brightness-6"},
+    "set_display_mode": {"service": "mdi:theme-light-dark"}
+  }
+}
